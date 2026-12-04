@@ -2,8 +2,8 @@
 setlocal
 cd /d "%~dp0"
 
-if not exist "ayarlar.local.bat" goto yok_ayar
-call "ayarlar.local.bat"
+if not exist "settings.local.bat" goto yok_ayar
+call "settings.local.bat"
 if "%MV_HOST%"=="" goto yok_ayar
 
 set "NODE_DIR=%USERPROFILE%\miniconda3\envs\memoryverse"
@@ -30,8 +30,8 @@ pause
 exit /b 0
 
 :yok_ayar
-echo HATA: ayarlar.local.bat bulunamadi veya MV_HOST bos.
-echo Ana klasorde ayarlar.local.bat adli dosya olustur, icine su satiri yaz:
+echo HATA: settings.local.bat bulunamadi veya MV_HOST bos.
+echo Ana klasorde settings.local.bat adli dosya olustur, icine su satiri yaz:
 echo   set "MV_HOST=ahsu.tailXXXX.ts.net"
 pause
 exit /b 1
@@ -43,6 +43,6 @@ pause
 exit /b 1
 
 :yok_dist
-echo HATA: Site derlenmemis (dist klasoru yok). Once guncelle.bat calistir.
+echo HATA: Site derlenmemis (dist klasoru yok). Once update.bat calistir.
 pause
 exit /b 1

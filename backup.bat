@@ -2,8 +2,8 @@
 setlocal
 cd /d "%~dp0"
 
-if not exist "ayarlar.local.bat" goto yok_ayar
-call "ayarlar.local.bat"
+if not exist "settings.local.bat" goto yok_ayar
+call "settings.local.bat"
 if "%MV_BACKUP_DIR%"=="" goto yok_ayar
 
 set "NODE_DIR=%USERPROFILE%\miniconda3\envs\memoryverse"
@@ -20,7 +20,7 @@ pause
 exit /b 0
 
 :yok_ayar
-echo HATA: ayarlar.local.bat icinde MV_BACKUP_DIR tanimli degil.
+echo HATA: settings.local.bat icinde MV_BACKUP_DIR tanimli degil.
 echo Su satiri ekle ^(kendi Drive yolunla^):
 echo   set "MV_BACKUP_DIR=G:\Drive'im\MemoryVerse-yedek"
 pause

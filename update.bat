@@ -17,7 +17,7 @@ if errorlevel 1 goto hata
 
 echo.
 echo Tamam. Site guncellendi.
-echo Sunucu kodu degistiyse baslat.bat penceresini kapatip yeniden ac.
+echo Sunucu kodu degistiyse start.bat penceresini kapatip yeniden ac.
 goto sor
 
 :hata
