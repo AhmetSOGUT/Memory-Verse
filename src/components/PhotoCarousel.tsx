@@ -167,6 +167,13 @@ export default function PhotoCarousel({
       >
         {images.map((src, i) => (
           <div className="photo-carousel__slide" key={`${src}-${i}`} aria-hidden={i !== current}>
+            {/* Fotoğraf kutuyu doldurmadığında (ör. dikey kutuda yatay foto) kenarlarda
+                siyah kalmasın: aynı fotoğrafın bulanık, kutuya tam oturan kopyası arkada. */}
+            <span
+              className="photo-carousel__backdrop"
+              style={{ backgroundImage: `url(${src})` }}
+              aria-hidden="true"
+            />
             <img
               src={src}
               alt={i === 0 ? alt : `${alt} (${i + 1})`}

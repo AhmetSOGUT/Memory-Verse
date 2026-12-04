@@ -84,8 +84,16 @@ body {
     display:flex; height:100%;
     transition:transform 0.32s cubic-bezier(0.2,0.8,0.2,1); will-change:transform;
 }
-.photo-carousel__slide { flex:0 0 100%; min-width:0; height:100%; display:flex; align-items:center; justify-content:center; }
-.photo-carousel__slide img { width:100%; height:100%; object-fit:cover; display:block; -webkit-user-drag:none; }
+.photo-carousel__slide { flex:0 0 100%; min-width:0; height:100%; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+/* Fotoğraf kutudan küçükse (en-boy oranı farklıysa) boş kalan yerlere siyah yerine
+   fotoğrafın kendi bulanık hâli oturur: hiçbir yer kırpılmaz, siyah bant da kalmaz. */
+.photo-carousel__backdrop {
+    position:absolute; inset:-14%; pointer-events:none;
+    background-size:cover; background-position:center; background-repeat:no-repeat;
+    filter:blur(20px) saturate(1.15) brightness(0.85);
+    transform:scale(1.06);
+}
+.photo-carousel__slide img { width:100%; height:100%; object-fit:cover; display:block; -webkit-user-drag:none; position:relative; z-index:1; }
 .photo-carousel:focus-visible { outline:2px solid rgba(255,255,255,0.35); outline-offset:2px; }
 
 /* Oklar: daire/buton görünümü yok, sadece soluk birer chevron */
