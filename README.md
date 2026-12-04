@@ -194,11 +194,11 @@ The recommended setup is to keep the server bound to `127.0.0.1` and expose it t
 
 | Script | What it does |
 |--------|--------------|
-| `guncelle.bat` | Builds the frontend (`vite build`); offers to rebuild if it fails. |
-| `baslat.bat` | Starts the production server with `ALLOWED_HOSTS` and `TRUST_PROXY` set. |
-| `yedekle.bat` | Creates an encrypted backup in the configured backup folder. |
+| `update.bat` | Builds the frontend (`vite build`); offers to rebuild if it fails. |
+| `start.bat` | Starts the production server with `ALLOWED_HOSTS` and `TRUST_PROXY` set. |
+| `backup.bat` | Creates an encrypted backup in the configured backup folder. |
 
-The scripts expect Node.js in a Conda environment at `%USERPROFILE%\miniconda3\envs\memoryverse`, and read local settings from `ayarlar.local.bat` (ignored by Git):
+The scripts expect Node.js in a Conda environment at `%USERPROFILE%\miniconda3\envs\memoryverse`, and read local settings from `settings.local.bat` (ignored by Git):
 
 ```bat
 set "MV_HOST=your-pc.tailxxxx.ts.net"
@@ -308,7 +308,7 @@ memory-verse/
 │       ├── migrations.ts      # Database schema migrations
 │       ├── cli/               # `user` and `backup` command-line tools
 │       └── *.test.ts          # Tests
-├── baslat.bat · guncelle.bat · yedekle.bat   # Windows helper scripts
+├── start.bat · update.bat · backup.bat   # Windows helper scripts
 └── header.svg
 ```
 
